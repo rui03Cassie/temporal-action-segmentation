@@ -1,6 +1,6 @@
 # Temporal Action Segmentation Framework
 
-This repository contains the implementation used in my dissertation on **Temporal Action Segmentation (TAS)**.
+This repository contains the implementation used in my dissertation on **Temporal Action Segmentation **.
 
 The project consists of two major components:
 
