@@ -6,6 +6,7 @@ import torch.nn.functional as F
 from torch import optim
 import copy
 import numpy as np
+import time
 
 
 class MultiStageModel(nn.Module):
@@ -103,6 +104,10 @@ class Trainer:
             # 生成反向字典 idx -> action_name
             idx2action = {v: k for k, v in actions_dict.items()}
 
+            # ===== MSTCN inference timing =====
+            total_inference_time = 0.0
+            total_frames = 0
+
             for vid in list_of_vids:
                 print(vid)
                 features = np.load(features_path + vid.split('.')[0] + '.npy')
@@ -110,8 +115,21 @@ class Trainer:
                 features = features.T
                 features = features[:, ::sample_rate]
                 input_x = torch.tensor(features, dtype=torch.float).unsqueeze(0).to(device)
+
+                # ===== Start MSTCN inference timing =====
+                if device.type == "cuda":
+                    torch.cuda.synchronize()
+                start_time = time.time()
+
                 predictions = self.model(input_x, torch.ones(input_x.size(), device=device))
                 _, predicted = torch.max(predictions[-1].data, 1)
+
+                # Make sure all CUDA operations are finished
+                if device.type == "cuda":
+                    torch.cuda.synchronize()
+                inference_time = time.time() - start_time
+                # ===== End MSTCN inference timing =====
+
                 predicted = predicted.squeeze()
                 recognition = []
 
@@ -124,3 +142,34 @@ class Trainer:
                 with open(results_dir + "/" + f_name, "w") as f_ptr:
                     f_ptr.write("### Frame level recognition: ###\n")
                     f_ptr.write(' '.join(recognition))
+
+                
+                # ===== Statistics =====
+                num_frames = features.shape[1]
+                origin_num_frames = num_frames * num_frames
+                total_frames += num_frames
+                total_inference_time += inference_time
+
+                fps = num_frames / inference_time
+
+                print(
+                    "[MSTCN] %s: %d frames -> inference in %.4fs (%.2f frames/s)"
+                    % (vid, num_frames, inference_time, fps)
+                )
+                print("\n origin_num_frames: %d frames"
+                    % (origin_num_frames)
+                    )
+
+
+            # ===== Overall statistics =====
+            num_videos = len(list_of_vids)
+
+            if num_videos > 0:
+                avg_time = total_inference_time / num_videos
+                overall_fps = total_frames / total_inference_time
+
+                print("\n[MSTCN] Done.")
+                print("[MSTCN] Inference on %d videos in %.4fs (avg %.4fs/video)"
+                    % (num_videos, total_inference_time, avg_time))
+                print("[MSTCN] Overall throughput: %.2f frames/s"
+                    % overall_fps)

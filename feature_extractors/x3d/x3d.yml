@@ -1,0 +1,36 @@
+# X3D feature extraction config (analogous to feature_extractors/i3d/configs/i3d.yml)
+
+# input_dir: /home/users/ntu/lchen046/x3d_try/dataset/kk_assembly 
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_kk
+
+# input_dir: /home/users/ntu/lchen046/x3d_try/dataset/fixed_order          
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_desk 
+
+# input_dir: /home/users/ntu/lchen046/scratch/dataset/gtea_videos          # directory containing input .mp4 videos
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_gtea     # where <name>_rgb.npy / _fps.npy / _timestamps_ms.npy get written
+# model_name: x3d_m                   # x3d_xs | x3d_s | x3d_m
+# video_ext: mp4
+# eval_batch_size: 16                  # windows-per-forward-pass, tune for GPU memory
+
+
+input_dir: /home/users/ntu/lchen046/scratch/dataset/desk_videos          # directory containing input .mp4 videos
+output_dir: /home/users/ntu/lchen046/scratch/x3d_output_desk_80
+
+# input_dir: /home/users/ntu/lchen046/scratch/dataset/gtea_videos          # directory containing input .mp4 videos
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_gtea_10
+
+# input_dir: /home/users/ntu/lchen046/x3d_try/dataset/kk_assembly 
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_kk_10
+
+
+# input_dir: /home/users/ntu/lchen046/x3d_try/dataset/fixed_order          
+# output_dir: /home/users/ntu/lchen046/scratch/x3d_output_desk_64 
+model_name: x3d_m          # x3d_xs | x3d_s | x3d_m
+video_ext: mp4
+eval_batch_size: 16
+# [NEW] 时间窗口（全部省略 = 旧版行为：stack=80, num_frames=16, causal, zero）
+stack: 80               # 窗口覆盖的原始帧数 L
+num_frames: 16             # 送入网络的帧数（dense: true 时忽略）
+dense: true               # true -> num_frames = stack（sampling rate = 1）
+align: causal              # causal | center
+pad_mode: zero    # zero | replicate

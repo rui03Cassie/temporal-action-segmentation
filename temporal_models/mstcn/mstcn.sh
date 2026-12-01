@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -N mstcn         
 #PBS -l select=1:ncpus=8:mem=32gb:ngpus=1  
-#PBS -l walltime=01:00:00    
+#PBS -l walltime=01:30:00    
 #PBS -j oe    
 #PBS -q normal     
 
@@ -15,6 +15,8 @@ cd /home/users/ntu/lchen046/scratch/ms-tcn
 # 激活虚拟环境
 module load miniforge3
 conda activate video_features
+
+nvidia-smi
 
 # === 设置训练参数 ===
 

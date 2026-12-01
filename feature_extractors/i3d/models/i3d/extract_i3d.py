@@ -17,6 +17,13 @@ from models.transforms import (Clamp, PermuteAndUnsqueeze, PILToTensor,
 from utils.io import reencode_video_with_diff_fps
 from utils.utils import dp_state_to_normal, show_predictions_on_dataset
 
+print("CUDA available:", torch.cuda.is_available())
+
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+    print("GPU count:", torch.cuda.device_count())
+    print("CUDA device:", torch.cuda.current_device())
+
 
 class ExtractI3D(BaseExtractor):
 
@@ -42,6 +49,7 @@ class ExtractI3D(BaseExtractor):
         self.extraction_fps = args.extraction_fps
         self.step_size = 64 if args.step_size is None else args.step_size
         self.stack_size = 64 if args.stack_size is None else args.stack_size
+        self.sampling_rate = 1 if args.sampling_rate is None else args.sampling_rate
         self.resize_transforms = torchvision.transforms.Compose([
             torchvision.transforms.ToPILImage(),
             ResizeImproved(self.min_side_size),
@@ -117,7 +125,7 @@ class ExtractI3D(BaseExtractor):
                 rgb_stack.append(rgb)
 
                 # - 1 is used because we need B+1 frames to calculate B frames
-                if len(rgb_stack) - 1 == self.stack_size:
+                if len(rgb_stack) - 1 == self.stack_size: # int(self.stack_size * self.sampling_rate)
                     batch_feats_dict = self.run_on_a_stack(rgb_stack, stack_counter, padder)
                     for stream in self.streams:
                         feats_dict[stream].extend(batch_feats_dict[stream].tolist())
@@ -137,7 +145,7 @@ class ExtractI3D(BaseExtractor):
                     for idx in range(len(rgb_stack)):
                         num_remaining = len(rgb_stack)
                     # 镜像 padding 到 stack_size + 1
-                    needed = (self.stack_size + 1) - num_remaining
+                    needed = (self.stack_size  + 1) - num_remaining # int(self.stack_size * self.sampling_rate)
                     if needed > 0:
                         mirror_seq = rgb_stack[:-1][::-1]  # 不含最后一帧反向
                         pad_frames = []
@@ -174,6 +182,7 @@ class ExtractI3D(BaseExtractor):
             times = stats['times_ms']
             mems  = stats['mem_mb']
             print(f"[{stream}] stack_size={self.stack_size} | "
+                f"sampling_rate={self.sampling_rate} | "
                 f"stacks={len(times)} | "
                 f"time: {np.mean(times):.2f} ± {np.std(times):.2f} ms | "
                 f"peak mem: {np.mean(mems):.1f} MB (max: {np.max(mems):.1f} MB)")
@@ -185,6 +194,7 @@ class ExtractI3D(BaseExtractor):
         return feats_dict
 
     def run_on_a_stack(self, rgb_stack, stack_counter, padder=None) -> Dict[str, torch.Tensor]:
+        rgb_stack=rgb_stack[::self.sampling_rate]
         models = self.name2module['model']
         flow_xtr_model = self.name2module.get('flow_xtr_model', None)
         rgb_stack = torch.cat(rgb_stack).to(self.device)

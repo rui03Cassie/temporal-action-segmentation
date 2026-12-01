@@ -109,9 +109,67 @@ def main():
     # recog_path = "./results_padding_96/"+args.dataset+"/split_"+args.split+"/"
     # file_list = "./data_padding_96/"+args.dataset+"/splits/test.split"+args.split+".bundle"
 
-    ground_truth_path = "./data_padding_64_kk/"+"groundTruth/"
-    recog_path = "./results_padding_64_kk/"+"split_"+args.split+"/"
-    file_list = "./data_padding_64_kk/"+"splits/test.split"+args.split+".bundle"
+    # ground_truth_path = "./data_padding_80_sr/"+"groundTruth/"
+    # recog_path = "./results_padding_80_sr/"+"split_"+args.split+"/"
+    # file_list = "./data_padding_80_sr/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./desk/data_padding_10_desk/"+"groundTruth/"
+    # recog_path = "./desk/results_padding_10_desk/"+"split_"+args.split+"/"
+    # file_list = "./desk/data_padding_10_desk/"+"splits/test.split"+args.split+".bundle"
+
+
+    # ground_truth_path = "./desk/data_aligned_80_desk_sr/"+"groundTruth/"
+    # recog_path = "./desk/results_aligned_80_desk_sr/"+"split_"+args.split+"/"
+    # file_list = "./desk/data_aligned_80_desk_sr/"+"splits/test.split"+args.split+".bundle"
+
+    
+    # /home/users/ntu/lchen046/scratch/ms-tcn/x3d_output_desk/x3d_desk_80_sr
+    # ground_truth_path = "./x3d_output_desk/x3d_desk_80_sr/"+"groundTruth/"
+    # recog_path = "./x3d_output_desk/results_x3d_desk_80_sr/"+"split_"+args.split+"/"
+    # file_list = "./x3d_output_desk/x3d_desk_80_sr/"+"splits/test.split"+args.split+".bundle"
+
+
+    # ground_truth_path = "./x3d_desk/"+"groundTruth/"
+    # recog_path = "./results_x3d_desk/"+"split_"+args.split+"/"
+    # file_list = "./x3d_desk/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/i3d_desk_10/"+"groundTruth/"
+    # recog_path = "./results/i3d/results_padding_10/"+"split_"+args.split+"/"
+    # file_list = "./prepared/i3d_desk_10/"+"splits/test.split"+args.split+".bundle"
+
+
+    # ground_truth_path = "./prepared/x3d_desk_36/"+"groundTruth/"
+    # recog_path = "./results/x3d/results_x3d_36_desk/"+"split_"+args.split+"/"
+    # file_list = "./prepared/x3d_desk_36/"+"splits/tesst.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/x3d_kk_80/"+"groundTruth/"
+    # recog_path = "./results/x3d/results_x3d_80_kk/"+"split_"+args.split+"/"
+    # file_list = "./prepared/x3d_kk_80/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/x3d_gtea_10/"+"groundTruth/"
+    # recog_path = "./results/x3d/results_x3d_10_gtea/"+"split_"+args.split+"/"
+    # file_list = "./prepared/x3d_gtea_10/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/x3d_kk_80_sr/"+"groundTruth/"
+    # recog_path = "./results/x3d/results_x3d_80_kk_sr/"+"split_"+args.split+"/"
+    # file_list = "./prepared/x3d_kk_80_sr/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/i3d_gtea_56/"+"groundTruth/"
+    # recog_path = "./results/i3d/results_i3d_56_gtea/"+"split_"+args.split+"/"
+    # file_list = "./prepared/i3d_gtea_56/"+"splits/test.split"+args.split+".bundle"
+
+    # ground_truth_path = "./prepared/x3d_desk_80/"+"groundTruth/"
+    # recog_path = "./results/x3d/results_x3d_80_desk/"+"split_"+args.split+"/"
+    # file_list = "./prepared/x3d_desk_80/"+"splits/test.split"+args.split+".bundle"
+
+    ground_truth_path = "./prepared/i3d_desk_10/"+"groundTruth/"
+    recog_path = "./results/i3d/results_i3d_10_desk/"+"split_"+args.split+"/"
+    file_list = "./prepared/i3d_desk_10/"+"splits/test.split"+args.split+".bundle"
+
+
+
+
+
 
     list_of_videos = read_file(file_list).split('\n')[:-1]
 
@@ -128,6 +186,20 @@ def main():
         
         recog_file = recog_path + vid.split('.')[0]
         recog_content = read_file(recog_file).split('\n')[1].split()
+
+        if len(gt_content) != len(recog_content):
+            print("=" * 60)
+            print("Length mismatch!")
+            print("Video:", vid)
+            print("GT file:", gt_file)
+            print("REC file:", recog_file)
+            print("GT length:", len(gt_content))
+            print("REC length:", len(recog_content))
+            print("Difference:", len(gt_content) - len(recog_content))
+            print("GT last 10:", gt_content[-10:])
+            print("REC last 10:", recog_content[-10:])
+            print("=" * 60)
+            raise ValueError("GT and recognition lengths do not match")
 
         for i in range(len(gt_content)):
             total += 1

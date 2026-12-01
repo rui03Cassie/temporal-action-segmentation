@@ -1,0 +1,29 @@
+name: video_features
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pytorch=2.1.2
+  - pytorch-cuda=12.1
+  - torchvision=0.16.2
+  - torchaudio=2.1.2
+  - numpy
+  - scipy
+  - opencv
+  - h5py=3.9
+  - ffmpeg
+  - tqdm
+  - pyyaml
+  - av
+  - omegaconf=2.3.0
+  - pip
+
+  - pip:
+      - timm==0.9.12
+      - huggingface-hub==0.20.2
+      - safetensors==0.4.1
+      - fsspec==2023.12.2

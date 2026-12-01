@@ -5,10 +5,8 @@ from pathlib import Path
 import random
 import shutil
 import torch
-from tqdm import tqdm
 from typing import List
-from torchvision.io import read_video
-import numpy as np  
+import numpy as np
 from sklearn.model_selection import train_test_split,StratifiedKFold
 from sklearn.metrics import f1_score, confusion_matrix, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
@@ -16,7 +14,7 @@ from iterstrat.ml_stratifiers import MultilabelStratifiedKFold
 
 
 
-from model1 import X3D
+from model import X3D
 from paths import DATA_DIR, OUTPUT_DIR
 
 # reproducibility
@@ -101,8 +99,6 @@ def main():
     parser.add_argument("--dataset", type=str)
     args = parser.parse_args()
 
-    # 使用增强的加载函数
-    # vid_names, X, Y = load_dataset_with_validation(args.dataset)
     # load dataset
     vid_names, X, Y = load_dataset(args.dataset)
     lbl2idx_map, Y = convert_to_idxs(Y)
@@ -183,24 +179,18 @@ def main():
         # lr = 1e-4
         # class_head.train(X_train, Y_train,
         #                  num_epochs, bz, lr)
-
         train_history, val_history,best_epoch =model.train(X_train, Y_train,
-                   num_epochs=50,
+                   num_epochs=1,
                    bz=16,
                    lr=1e-3,
                    decay=0.0001)
         
         # evaluate
-        # print(f"[Debug]X_train shape: {len(X_train)}")
-        # print(f"[Debug]Y_train shape: {len(Y_train)}")
-        assert len(X_train) == len(Y_train), f"样本数不匹配: X={len(X_train)}, Y={len(Y_train)}"
-
         train_preds, train_acc, train_f1, train_conf_matrix = eval(model, X_train, Y_train,num_classes)
         test_preds, test_acc, test_f1, test_conf_matrix = eval(model, X_test, Y_test,num_classes)
         
         # 保存每类 F1-score 柱状图
         fold_dirp = os.path.join(OUTPUT_DIR, args.dataset, f"fold_{fold_idx}")
-        os.makedirs(fold_dirp, exist_ok=True)  # 先创建目录
         
         plt.figure(figsize=(10,6))
         plt.bar(cls_lbls, test_f1)
@@ -290,14 +280,11 @@ def main():
     print(f"Ave. fold scores: {total_fold_acc/num_folds*100}% accuracy. {total_fold_f1/num_folds} f1 score.")
 
 
-def eval(class_head, X, Y,num_classes):
-    # print(f"[Debug]eval函数输入 - X length: {len(X)}, Y length: {len(Y)}")      
-    Y_pred_lbl = class_head.predict(X,Y) # 传入Y用于对齐
+def eval(class_head, X, Y,num_classes):        
+    Y_pred_lbl = class_head.predict(X)
     acc = calc_acc(Y_pred_lbl, Y)
     f1 = calc_f1(Y_pred_lbl, Y,num_classes)
     conf_matrix = calc_conf_matrix(Y_pred_lbl, Y,num_classes)
-    # print(f"[Debug]Y_pred shape: {len(Y_pred_lbl)}")
-    # print(f"[Debug]Y shape: {len(Y)}")
     return Y_pred_lbl, acc, f1, conf_matrix
 
 

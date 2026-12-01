@@ -69,16 +69,126 @@ if args.dataset == "50salads":
 # model_dir = "./model_padding_64/"+args.dataset+"/split_"+args.split
 # results_dir = "./results_padding_64/"+args.dataset+"/split_"+args.split
     
-vid_list_file = "./data_padding_64_kk/"+"splits/train.split"+args.split+".bundle"
-vid_list_file_tst = "./data_padding_64_kk/"+"splits/test.split"+args.split+".bundle"
-features_path = "./data_padding_64_kk/"+"features/"
-gt_path = "./data_padding_64_kk/"+"groundTruth/"
+# vid_list_file = "./data_padding_80_sr/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./data_padding_80_sr/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./data_padding_80_sr/"+"features/"
+# gt_path = "./data_padding_80_sr/"+"groundTruth/"
 
-mapping_file = "./data_padding_64_kk/"+"mapping.txt"
+# mapping_file = "./data_padding_80_sr/"+"mapping.txt"
 
-model_dir = "./model_padding_64_kk/"+"split_"+args.split
-results_dir = "./results_padding_64_kk/"+"split_"+args.split
+# model_dir = "./model_padding_80_sr/"+"split_"+args.split
+# results_dir = "./results_padding_80_sr/"+"split_"+args.split
+
+# vid_list_file = "./desk/data_padding_10_desk/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./desk/data_padding_10_desk/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./desk/data_padding_10_desk/"+"features/"
+# gt_path = "./desk/data_padding_10_desk/"+"groundTruth/"
+
+# mapping_file = "./desk/data_padding_10_desk/"+"mapping.txt"
+
+# model_dir = "./desk/model_padding_10_desk/"+"split_"+args.split
+# results_dir = "./desk/results_padding_10_desk/"+"split_"+args.split
+
+# vid_list_file = "./desk/data_aligned_80_desk_sr/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./desk/data_aligned_80_desk_sr/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./desk/data_aligned_80_desk_sr/"+"features/"
+# gt_path = "./desk/data_aligned_80_desk_sr/"+"groundTruth/"
+
+# mapping_file = "./desk/data_aligned_80_desk_sr/"+"mapping.txt"
+
+# model_dir = "./desk/model_aligned_80_desk_sr/"+"split_"+args.split
+# results_dir = "./desk/results_aligned_80_desk_sr/"+"split_"+args.split
+
+
  
+# vid_list_file = "./x3d_desk/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./x3d_desk/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./x3d_desk/"+"features/"
+# gt_path = "./x3d_desk/"+"groundTruth/"
+
+# mapping_file = "./x3d_desk/"+"mapping.txt"
+
+# model_dir = "./model_x3d_desk/"+"split_"+args.split
+# results_dir = "./results_x3d_desk/"+"split_"+args.split
+    
+
+# /home/users/ntu/lchen046/scratch/ms-tcn/x3d_output_desk/x3d_desk_80_sr
+# vid_list_file = "./x3d_output_desk/x3d_desk_80_sr/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./x3d_output_desk/x3d_desk_80_sr/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./x3d_output_desk/x3d_desk_80_sr/"+"features/"
+# gt_path = "./x3d_output_desk/x3d_desk_80_sr/"+"groundTruth/"
+
+# mapping_file = "./x3d_output_desk/x3d_desk_80_sr/"+"mapping.txt"
+
+# model_dir = "./x3d_output_desk/model_x3d_desk_80_sr/"+"split_"+args.split
+# results_dir = "./x3d_output_desk/results_x3d_desk_80_sr/"+"split_"+args.split
+
+vid_list_file = "./prepared/i3d_desk_10/"+"splits/train.split"+args.split+".bundle"
+vid_list_file_tst = "./prepared/i3d_desk_10/"+"splits/test.split"+args.split+".bundle"
+features_path = "./prepared/i3d_desk_10/"+"features/"
+gt_path = "./prepared/i3d_desk_10/"+"groundTruth/"
+
+mapping_file = "./prepared/i3d_desk_10/"+"mapping.txt"
+
+
+model_dir = "./models/i3d/model_i3d_10_desk/"+"split_"+args.split
+results_dir = "./results/i3d/results_i3d_10_desk/"+"split_"+args.split
+
+# vid_list_file = "./prepared/x3d_desk_80/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./prepared/x3d_desk_80/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./prepared/x3d_desk_80/"+"features/"
+# gt_path = "./prepared/x3d_desk_80/"+"groundTruth/"
+
+# mapping_file = "./prepared/x3d_desk_80/"+"mapping.txt"
+
+# model_dir = "./models/x3d/model_x3d_80_desk/"+"split_"+args.split
+# results_dir = "./results/x3d/results_x3d_80_desk/"+"split_"+args.split
+
+# vid_list_file = "./prepared/x3d_kk_10/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./prepared/x3d_kk_10/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./prepared/x3d_kk_10/"+"features/"
+# gt_path = "./prepared/x3d_kk_10/"+"groundTruth/"
+
+# mapping_file = "./prepared/x3d_kk_10/"+"mapping.txt"
+
+# model_dir = "./models/x3d/model_x3d_10_kk/"+"split_"+args.split
+# results_dir = "./results/x3d/results_x3d_10_kk/"+"split_"+args.split
+
+# vid_list_file = "./prepared/x3d_gtea_10/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./prepared/x3d_gtea_10/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./prepared/x3d_gtea_10/"+"features/"
+# gt_path = "./prepared/x3d_gtea_10/"+"groundTruth/"
+
+# mapping_file = "./prepared/x3d_gtea_10/"+"mapping.txt"
+
+# model_dir = "./models/x3d/model_x3d_10_gtea/"+"split_"+args.split
+# results_dir = "./results/x3d/results_x3d_10_gtea/"+"split_"+args.split
+
+# vid_list_file = "./prepared/x3d_kk_80_sr/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./prepared/x3d_kk_80_sr/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./prepared/x3d_kk_80_sr/"+"features/"
+# gt_path = "./prepared/x3d_kk_80_sr/"+"groundTruth/"
+
+# mapping_file = "./prepared/x3d_kk_80_sr/"+"mapping.txt"
+
+# model_dir = "./models/x3d/model_x3d_80_kk_sr/"+"split_"+args.split
+# results_dir = "./results/x3d/results_x3d_80_kk_sr/"+"split_"+args.split
+
+
+# vid_list_file = "./prepared/i3d_gtea_56/"+"splits/train.split"+args.split+".bundle"
+# vid_list_file_tst = "./prepared/i3d_gtea_56/"+"splits/test.split"+args.split+".bundle"
+# features_path = "./prepared/i3d_gtea_56/"+"features/"
+# gt_path = "./prepared/i3d_gtea_56/"+"groundTruth/"
+
+# mapping_file = "./prepared/i3d_gtea_56/"+"mapping.txt"
+
+# model_dir = "./models/i3d/model_i3d_56_gtea/"+"split_"+args.split
+# results_dir = "./results/i3d/results_i3d_56_gtea/"+"split_"+args.split
+
+
+
+
+
 if not os.path.exists(model_dir):
     os.makedirs(model_dir)
 if not os.path.exists(results_dir):

@@ -1,0 +1,8 @@
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704160755600.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704155841716.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_2025070415442879.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704161301850.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704153520206.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704155445251.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704154018604.mp4
+../x3d_try/dataset/ltb_assembly/10.50.7.232_04_20250704160228590.mp4

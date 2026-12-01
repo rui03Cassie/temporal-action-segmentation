@@ -16,6 +16,8 @@ cd /home/users/ntu/lchen046/scratch/ms-tcn
 module load miniforge3
 conda activate video_features
 
+nvidia-smi
+
 # === 设置训练参数 ===
 
 for split in 1 2 3 4; do
